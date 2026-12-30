@@ -45,16 +45,15 @@ def evaluate_retrieval(eeg_embeddings, image_embeddings, true_indices):
             "sample_index": i,
             "true_image_index": int(targets[i].item()),
             "predicted_image_index": int(ordered[i, 0].item()),
+            "top5_image_indices": ",".join(map(str, ordered[i, :5].tolist())),
             "correct_rank": int(ranks[i].item()),
             "top1_correct": int(hit1[i].item()),
             "top5_correct": int(hit5[i].item()),
         })
 
-    return {
-        "top1": float(hit1.float().mean().item()),
+    return {"top1": float(hit1.float().mean().item()),
         "top5": float(hit5.float().mean().item()),
-        "predictions": predictions,
-    }
+        "predictions": predictions,}
 
 
 def save_predictions_csv(predictions, path):
